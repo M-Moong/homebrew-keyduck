@@ -1,0 +1,21 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  cask:
+    runs-on: macos-latest
+    steps:
+      - run: brew update
+      - run: brew tap "$GITHUB_REPOSITORY_OWNER/keyduck"
+      - run: brew trust --cask m-moong/keyduck/keyduck
+      - run: brew style m-moong/keyduck
+      - run: brew audit --cask --online m-moong/keyduck/keyduck
+      - run: brew install --cask m-moong/keyduck/keyduck
+      - run: test -d /Applications/Keyduck.app
+      - run: brew uninstall --cask keyduck
